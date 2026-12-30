@@ -2,6 +2,7 @@
 
 Aufruf:  python build_model.py            (leere Eingaben)
          python build_model.py --testdaten (erfundene Testwerte, eigene Datei)
+         python build_model.py [--testdaten] --en (dieselbe Mappe auf Englisch)
 """
 import sys
 
@@ -16,7 +17,10 @@ from openpyxl.worksheet.formula import ArrayFormula
 import params_markt as PM
 
 TEST = "--testdaten" in sys.argv
+EN = "--en" in sys.argv
 OUT = "SolvII_SF_Modell_Testdaten.xlsx" if TEST else "SolvII_SF_Modell.xlsx"
+if EN:
+    OUT = "SolvencyII_SF_Model_Testdata.xlsx" if TEST else "SolvencyII_SF_Model.xlsx"
 STAND = "Delegierte VO (EU) 2015/35 i.d.F. der Delegierten VO (EU) 2026/269 (Anwendung ab 30.01.2027)"
 
 SHEETS = ["Readme", "Rechenweg", "Input", "Parameter", "Korrelation", "Zins_Extrapolation", "Zinskurven", "SCR_Markt", "SCR_Leben",
@@ -724,5 +728,8 @@ if TEST:
     exec(open("testdaten.py", encoding="utf-8").read())
 
 nutzer_umlaute()
+if EN:
+    exec(open("modul_en.py", encoding="utf-8").read())
+    mappe_en()
 wb.save(OUT)
 print(f"{OUT}: {len(wb.sheetnames)} Blaetter, {len(wb.defined_names)} Namen")

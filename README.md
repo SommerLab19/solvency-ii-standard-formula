@@ -1,6 +1,6 @@
 # Solvency II Standard Formula, step by step in Excel
 
-[Deutsche Fassung](README.de.md)
+The workbook is available in **English** and **German**. [Deutsche Fassung dieser Seite](README.de.md)
 
 A transparent Excel model of the Solvency II standard formula for a **life insurer**. It leads from single risks to the SCR and the solvency ratio. Every step is an ordinary Excel formula you can click on, with a short explanation and the article it comes from. No macros, no hidden sheets, no locked cells.
 
@@ -12,28 +12,31 @@ It is made for people who use the standard formula and want to see how it works:
 
 ## Get started
 
-1. Download [SolvII_SF_Modell_Testdaten.xlsx](model/SolvII_SF_Modell_Testdaten.xlsx), the workbook filled with invented data.
-2. Open the sheet **Rechenweg** (calculation path) and read it from top to bottom. Each line shows the amount, what it measures, the formula, the article and a link to the calculation.
+1. Download the workbook filled with invented data: [SolvencyII_SF_Model_Testdata.xlsx](model/SolvencyII_SF_Model_Testdata.xlsx).
+2. Open the sheet **Calculation_Path** and read it from top to bottom. Each line shows the amount, what it measures, the formula, the article and a link to the calculation.
 3. Pick another scenario at the top of the sheet **Input**, or change one yellow cell, such as a duration, and follow the effect.
 
-[SolvII_SF_Modell.xlsx](model/SolvII_SF_Modell.xlsx) is the same model with empty inputs.
+| | English | German |
+|---|---|---|
+| With invented data (start here) | [SolvencyII_SF_Model_Testdata.xlsx](model/SolvencyII_SF_Model_Testdata.xlsx) | [SolvII_SF_Modell_Testdaten.xlsx](model/SolvII_SF_Modell_Testdaten.xlsx) |
+| Empty inputs | [SolvencyII_SF_Model.xlsx](model/SolvencyII_SF_Model.xlsx) | [SolvII_SF_Modell.xlsx](model/SolvII_SF_Modell.xlsx) |
 
-**The workbook is in German.** The table below translates the sheets. Article numbers and most formulas read the same in any language.
+Both languages contain the same formulas and give the same figures.
 
-| Sheet | Meaning |
-|---|---|
-| Readme, Rechenweg | Introduction and the calculation path from risk to ratio |
-| Input | All inputs (yellow cells), scenarios and switches |
-| Parameter, Korrelation | Shocks, factors, limits and correlation matrices, with articles |
-| Zins_Extrapolation, Zinskurven | Extrapolation beyond the first smoothing point; base and stressed yield curves |
-| SCR_Markt | Market risk: interest rate, equity, property, spread, concentration, currency |
-| SCR_Leben | Life underwriting risk, gross and net |
-| SCR_Gegenpartei | Counterparty default risk, type 1 and type 2 |
-| SCR_OpRisk | Operational risk |
-| Aggregation | BSCR, loss absorption by technical provisions and deferred taxes, SCR |
-| Own_Funds | Own funds, tier limits, solvency ratio |
-| Szenarien, Dashboard | Five scenarios side by side, key figures and charts |
-| Checks, Offene_Punkte | Automatic checks; assumptions and gaps |
+| Sheet | German name | Content |
+|---|---|---|
+| Readme, Calculation_Path | Readme, Rechenweg | Introduction and the calculation path from risk to ratio |
+| Input | Input | All inputs (yellow cells), scenarios and switches |
+| Parameters, Correlation | Parameter, Korrelation | Shocks, factors, limits and correlation matrices, with articles |
+| Rate_Extrapolation, Yield_Curves | Zins_Extrapolation, Zinskurven | Extrapolation beyond the first smoothing point; base and stressed yield curves |
+| SCR_Market | SCR_Markt | Interest rate, equity, property, spread, concentration, currency |
+| SCR_Life | SCR_Leben | Life underwriting risk, gross and net |
+| SCR_Counterparty | SCR_Gegenpartei | Counterparty default risk, type 1 and type 2 |
+| SCR_OpRisk | SCR_OpRisk | Operational risk |
+| Aggregation | Aggregation | BSCR, loss absorption by technical provisions and deferred taxes, SCR |
+| Own_Funds | Own_Funds | Own funds, tier limits, solvency ratio |
+| Scenarios, Dashboard | Szenarien, Dashboard | Five scenarios side by side, key figures and charts |
+| Checks, Open_Points | Checks, Offene_Punkte | Automatic checks; assumptions and gaps |
 
 ## Questions you can explore
 
@@ -56,12 +59,13 @@ Delegated Regulation (EU) 2015/35 in the version applying from **30 January 2027
 - Covered bonds use the factors of the original regulation, because the 2027 version refers to a table that is not printed there.
 - The weights for the last liquid forward rate follow provisional EIOPA figures.
 
-The sheet **Offene_Punkte** has the full list. Read it before you interpret a result.
+The sheet **Open_Points** has the full list. Read it before you interpret a result.
 
 ## How it was checked
 
-- `verify_unabhaengig.py` recalculates the whole model without using any of the model code: 625 comparisons across 25 figures, 5 scenarios and 5 data sets with edge cases, no deviations.
+- `verify_unabhaengig.py` recalculates the whole German workbook without using any of the model code: 625 comparisons across 25 figures, 5 scenarios and 5 data sets with edge cases, no deviations.
 - Four further scripts check the single modules.
+- The English workbook is generated from the same scripts. All its figures were compared with the German one in nine settings (five scenarios, switches, method, exposure types): 47,583 values, no differences.
 - [Pruefbericht_DelVO.md](docs/Pruefbericht_DelVO.md) (German) compares the model with the text of the regulation article by article, including corrected errors and open points.
 
 Limits: the formulas and the checks come from the same source, so a shared misreading of the regulation could go unnoticed. If you find one, please open an issue and name the article and the cell.
@@ -76,10 +80,19 @@ The workbooks are generated by Python scripts, so every formula can also be read
 
 ```powershell
 cd model
+# English
+python build_model.py --testdaten --en
+.\recalc_excel.ps1 -Path .\SolvencyII_SF_Model_Testdata.xlsx -Speichern
+python finalize.py SolvencyII_SF_Model_Testdata.xlsx
+
+# German
 python build_model.py --testdaten
 .\recalc_excel.ps1 -Path .\SolvII_SF_Modell_Testdaten.xlsx -Speichern
+python finalize.py SolvII_SF_Modell_Testdaten.xlsx
 python verify_unabhaengig.py
 ```
+
+Leave out `--testdaten` for a workbook with empty inputs. The code comments are in German; all English texts are in `translation_en.py`.
 
 Changes made directly in a workbook are lost when you rebuild it.
 

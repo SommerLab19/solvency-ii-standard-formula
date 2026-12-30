@@ -1,6 +1,6 @@
 # Solvency-II-Standardformel in Excel, Schritt für Schritt
 
-[English version](README.md)
+Die Mappe gibt es auf **Deutsch** und auf **Englisch**. [English version of this page](README.md)
 
 Ein nachvollziehbares Excel-Modell der Solvency-II-Standardformel für einen **Lebensversicherer**: vom einzelnen Risiko bis zu SCR und Solvenzquote. Jeder Schritt ist eine normale Excel-Formel zum Anklicken, mit kurzer Erläuterung und dem Artikel der Verordnung. Keine Makros, keine ausgeblendeten Blätter, keine gesperrten Zellen.
 
@@ -8,7 +8,7 @@ Gedacht für alle, die mit der Standardformel arbeiten und sie verstehen wollen:
 
 > **Nur zum Lernen.** Alle Beispieldaten sind erfunden. Das Modell ist kein Produktivmodell, keine aufsichtsrechtliche Beratung und keine Grundlage für Meldungen. Ein Vergleich mit einem Produktivsystem oder QRT-Werten fehlt.
 
-![Rechenweg vom einzelnen Risiko zur Solvenzquote](docs/images/calculation-path.png)
+![Rechenweg vom einzelnen Risiko zur Solvenzquote](docs/images/calculation-path-de.png)
 
 ## So geht es los
 
@@ -17,6 +17,10 @@ Gedacht für alle, die mit der Standardformel arbeiten und sie verstehen wollen:
 3. Oben auf **Input** ein anderes Szenario wählen oder eine gelbe Zelle ändern, etwa eine Duration, und die Wirkung verfolgen.
 
 [SolvII_SF_Modell.xlsx](model/SolvII_SF_Modell.xlsx) ist dieselbe Mappe mit leeren Eingaben.
+
+Auf Englisch: [mit erfundenen Daten](model/SolvencyII_SF_Model_Testdata.xlsx), [mit leeren Eingaben](model/SolvencyII_SF_Model.xlsx). Formeln und Ergebnisse sind in beiden Sprachen gleich.
+
+![Dashboard mit SCR-Aufteilung und Szenariovergleich](docs/images/dashboard-de.png)
 
 ## Rechtsstand
 
