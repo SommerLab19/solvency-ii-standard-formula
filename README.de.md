@@ -34,7 +34,7 @@ Nicht modelliert sind unter anderem Kranken- und Nichtlebensmodul, MCR, Berechnu
 
 `verify_unabhaengig.py` rechnet das Gesamtmodell ohne Modellcode nach: 625 Vergleiche, keine Abweichung. Der [Prüfbericht](docs/Pruefbericht_DelVO.md) vergleicht das Modell Artikel für Artikel mit dem Verordnungstext. Formeln und Prüfungen haben dieselbe Herkunft, eine gemeinsame Fehlinterpretation bliebe also unentdeckt. Wer eine findet: bitte ein Issue mit Artikel und Zelle eröffnen.
 
-Weitere Unterlagen: [Berechnungslogik (PDF)](docs/Dokumentation_SolvII_SF_Modell.pdf). Zum Neuaufbau der Mappe siehe die [englische Fassung](README.md#rebuild-the-workbook).
+Weitere Unterlagen: [Berechnungslogik (PDF)](docs/Dokumentation_SolvII_SF_Modell.pdf), auch [auf Englisch](docs/Documentation_SolvencyII_SF_Model.pdf). Zum Neuaufbau der Mappe siehe die [englische Fassung](README.md#rebuild-the-workbook).
 
 ## Lizenz
 
